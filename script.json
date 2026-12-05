@@ -1,0 +1,14 @@
+{
+  "voice": "hi-IN-SwaraNeural",
+  "rate": "+0%",
+  "title": "Quantum Bitcoin Market Watch",
+  "scenes": [
+    {"kind":"hook","hi":"इंटरनेट हमेशा के लिए बदलने वाला है?","en":"Is the Internet about to change forever?","voice":"इंटरनेट हमेशा के लिए बदलने वाला है? Bitcoin में दबाव है, और वजह है एक नया डर।"},
+    {"kind":"lock","hi":"आपका पासवर्ड, बैंकिंग, मैसेज — सब encrypted है","en":"Passwords, banking, messages — all protected by encryption","voice":"आपका पासवर्ड, बैंकिंग, मैसेज, सब encryption से सुरक्षित है, जो मुश्किल गणित पर चलती है।"},
+    {"kind":"warn","hi":"US, G7 और EU की चेतावनी: अभी से Post-Quantum की तैयारी करो","en":"US, G7 & EU warn: start moving to post-quantum security now","voice":"US, G7 और EU चेतावनी दे रहे हैं कि Post-Quantum security की तैयारी अभी से शुरू करो।"},
+    {"kind":"quantum","hi":"भविष्य का Quantum Computer आज की encryption तोड़ सकता है","en":"A powerful future quantum computer could break today's encryption","voice":"वजह? भविष्य का एक powerful Quantum Computer आज की encryption तोड़ सकता है।"},
+    {"kind":"chart","hi":"BTC पूरी तरह cryptography पर बना है, इसलिए बाज़ार में डर है","en":"Bitcoin is built on cryptography — so the market is nervous","voice":"Bitcoin पूरी तरह cryptography पर बना है, इसलिए बाज़ार में घबराहट है।"},
+    {"kind":"real","hi":"रुकिए! आज के quantum computer अभी BTC नहीं तोड़ सकते","en":"Reality check: today's quantum computers can't break Bitcoin yet","voice":"लेकिन रुकिए! आज के quantum computer अभी Bitcoin नहीं तोड़ सकते। बस तैयारी की बात है।"},
+    {"kind":"outro","hi":"Cybersecurity कंपनियाँ इस बदलाव से फायदा उठा सकती हैं","en":"Cybersecurity companies may benefit from this shift","voice":"Cybersecurity कंपनियाँ इस बदलाव से फायदा उठा सकती हैं। यह निवेश सलाह नहीं है।"}
+  ]
+}
