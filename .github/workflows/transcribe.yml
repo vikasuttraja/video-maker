@@ -1,1 +1,70 @@
+name: Transcribe video
 
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "Language: auto, hi (Hindi) or en (English)"
+        default: "auto"
+      model:
+        description: "Whisper model: small (fast) or medium (more accurate)"
+        default: "small"
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install faster-whisper
+
+      - name: Transcribe every video in the transcribe folder
+        env:
+          LANG_CODE: ${{ github.event.inputs.language }}
+          MODEL_NAME: ${{ github.event.inputs.model }}
+        run: |
+          mkdir -p out
+          python - <<'EOF'
+          import os, glob
+          from faster_whisper import WhisperModel
+
+          lang = os.environ.get("LANG_CODE", "auto")
+          lang = None if lang == "auto" else lang
+          model = WhisperModel(os.environ.get("MODEL_NAME", "small"),
+                               device="cpu", compute_type="int8")
+
+          def ts(t):
+              h = int(t // 3600); m = int(t % 3600 // 60)
+              s = t % 60
+              return f"{h:02d}:{m:02d}:{s:06.3f}".replace(".", ",")
+
+          files = [f for ext in ("mp4", "mov", "mkv", "webm", "mp3", "m4a", "wav")
+                   for f in glob.glob(f"transcribe/*.{ext}")]
+          if not files:
+              raise SystemExit("No video found in the transcribe folder")
+
+          for f in files:
+              base = os.path.splitext(os.path.basename(f))[0]
+              segments, info = model.transcribe(f, language=lang, vad_filter=True)
+              txt, srt = [], []
+              for i, seg in enumerate(segments, 1):
+                  txt.append(seg.text.strip())
+                  srt.append(f"{i}\n{ts(seg.start)} --> {ts(seg.end)}\n{seg.text.strip()}\n")
+              open(f"out/{base}.txt", "w", encoding="utf-8").write("\n".join(txt))
+              open(f"out/{base}.srt", "w", encoding="utf-8").write("\n".join(srt))
+              print(f"{base}: detected language {info.language}")
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transcript
+          path: out/
